@@ -45,7 +45,7 @@ source: "https://www.youtube.com/watch?v=Example_123"
 
 ## 备份与隐私
 
-每次转换前，插件会在**笔记库的上一级目录**下的 `backups/youtube-transcript-simplifier/` 存放整篇原始 Markdown。文件名含原笔记名、时间和随机后缀。备份失败或写入前检测到笔记已变化时会停止本次转换。
+每次转换前，插件会在**笔记库的上一级目录**下的 `backups/youtube-transcript-simplifier/` 存放整篇原始 Markdown。这样可以恢复有歧义的繁简转换，也能避免备份被当前库当作新剪藏再次处理或出现在搜索中。文件名含原笔记名、时间和随机后缀。备份失败或写入前检测到笔记已变化时会停止本次转换。
 
 备份会包含笔记内的其他内容，且不会自动清理。若库位于共享目录，请先检查上一级目录的访问权限和同步范围。恢复时从备份复制需要的段落，以免覆盖后续编辑。
 
@@ -57,7 +57,7 @@ source: "https://www.youtube.com/watch?v=Example_123"
 
 An offline desktop plugin for Obsidian. Convert Chinese YouTube transcripts between Simplified and Traditional Chinese. Extract the release ZIP into your vault’s `.obsidian/plugins/` directory, reload Obsidian and enable **YouTube Transcript Converter**. New installations default to manual mode. Use the command palette for existing notes or choose a direction in settings for new notes. A YouTube video URL in the `source` or `url` property and a `## Transcript` section are required.
 
-Full-note backups are stored outside the vault in `../backups/youtube-transcript-simplifier/`. Check parent directory permissions and sync settings before use. Conversion is not lossless.
+Before each change, the plugin writes a complete copy of the original note outside the vault, in `../backups/youtube-transcript-simplifier/`. This lets you restore ambiguous conversions and keeps backups out of the current vault's search results and automatic conversion queue. Backups are retained until you remove them. Check parent directory permissions and sync settings before use. The plugin does not send notes over the network or collect telemetry.
 
 ## 本地构建
 
@@ -70,3 +70,7 @@ npm run build
 ```
 
 依赖版本固定在 `package-lock.json` 中。发行包内附 opencc-js 和词典的第三方许可声明。
+
+## License
+
+The plugin is available under the [MIT License](./LICENSE). The bundled [opencc-js](https://github.com/nk2028/opencc-js) library and OpenCC dictionary data retain their respective MIT and Apache-2.0 licenses. Their notices are included in the release.
