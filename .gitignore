@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+*.zip
+*.log
+.env*
+data.json
+.obsidian/
+backups/
+.DS_Store
+Thumbs.db
