@@ -1,6 +1,12 @@
 # YouTube Transcript Converter
 
-在 Obsidian 桌面版中，将剪藏的 YouTube 中文逐字稿转成简体或繁體。保留时间戳、章节、链接和个人笔记。转换在本机完成，不需要 API 密钥。
+**YouTube 字幕与逐字稿简繁转换** · [在 Obsidian 社区插件市场安装](https://community.obsidian.md/plugins/youtube-transcript-simplifier)
+
+剪藏 YouTube 视频后，发现标题是简体，字幕却是繁体？在 Obsidian 桌面版里，打开笔记就能对逐字稿执行**繁体转简体**或**简体转繁体**。也可以设定默认方向，让新剪藏自动转换。
+
+插件用 OpenCC 在本地处理 `## Transcript` 正文，保留时间戳、章节和链接。每次修改前都会备份原文。
+
+**Convert YouTube transcripts offline** between Simplified Chinese and Traditional Chinese. Use OpenCC on one note or automatically convert new clips. Timestamps and links stay intact.
 
 [下载最新安装包](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/releases/latest) · [繁體中文使用說明](#繁體中文使用說明) · [English](#english)
 
@@ -51,11 +57,13 @@ source: "https://www.youtube.com/watch?v=Example_123"
 
 ## 繁體中文使用說明
 
+剪藏的 YouTube 字幕需要簡繁轉換嗎？選擇「自動轉繁體」即可為新逐字稿執行簡體轉繁體。需要繁體轉簡體時，也可以從命令面板單獨轉換一篇筆記。
+
 從 [Releases](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/releases/latest) 下載安裝包，將其中的 `youtube-transcript-simplifier` 資料夾放到筆記庫的 `.obsidian/plugins/`，重新載入並啟用外掛。開啟外掛設定，選擇「自動轉繁體」。既有筆記可從命令面板選擇「將目前 YouTube 逐字稿轉為繁體並備份」。原文會備份至筆記庫上一層的 `backups/youtube-transcript-simplifier/`。如需還原，請使用備份。
 
 ## English
 
-An offline desktop plugin for Obsidian. Convert Chinese YouTube transcripts between Simplified and Traditional Chinese. Extract the release ZIP into your vault’s `.obsidian/plugins/` directory, reload Obsidian and enable **YouTube Transcript Converter**. New installations default to manual mode. Use the command palette for existing notes or choose a direction in settings for new notes. A YouTube video URL in the `source` or `url` property and a `## Transcript` section are required.
+Install [YouTube Transcript Converter](https://community.obsidian.md/plugins/youtube-transcript-simplifier) from Community plugins in Obsidian Desktop and enable it. For manual installation, extract the release ZIP into your vault’s `.obsidian/plugins/` directory and reload Obsidian. New installations default to manual mode. Use the command palette for existing notes or choose a direction in settings for new notes. A YouTube video URL in the `source` or `url` property and a `## Transcript` section are required.
 
 Before each change, the plugin writes a complete copy of the original note outside the vault, in `../backups/youtube-transcript-simplifier/`. This lets you restore ambiguous conversions and keeps backups out of the current vault's search results and automatic conversion queue. Backups are retained until you remove them. Check parent directory permissions and sync settings before use. The plugin does not send notes over the network or collect telemetry.
 
