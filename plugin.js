@@ -2,10 +2,25 @@ const { Plugin, TFile, Notice, PluginSettingTab, Setting } = require('obsidian')
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const { convertNote } = require('./convert');
+const { inspectNote } = require('./convert');
 
 const modes = { cn: '自动转简体', t: '自動轉繁體', off: '仅手动转换' };
 const labels = { cn: '简体', t: '繁體' };
+const project = 'https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter';
+const feedbackLinks = [
+  ['报告问题', project + '/issues/new?template=bug_report.yml'],
+  ['提出建议', project + '/issues/new?template=feature_request.yml'],
+  ['查看项目 / Star', project]
+];
+const hints = {
+  'no-file': '请先打开含有 YouTube 逐字稿的 Markdown 笔记。',
+  empty: '当前笔记为空，请等待剪藏完成后重试。',
+  'no-source': '未识别到 YouTube 视频链接。请检查笔记顶部的 source 或 url 属性。',
+  'no-heading': '未找到逐字稿。请在正文上方单独一行写上 ## Transcript。',
+  'no-content': '找到了 ## Transcript，但下面没有正文。请检查剪藏内容是否完整。',
+  'no-chinese': '未识别到可转换的中文正文。插件只做简繁转换，不翻译字幕。',
+  unchanged: '检查完成，逐字稿中没有需要转换的文字。'
+};
 
 class ConversionSettings extends PluginSettingTab {
   display() {
@@ -20,6 +35,15 @@ class ConversionSettings extends PluginSettingTab {
     this.containerEl.createEl('p', {
       text: '每次转换前会将原文备份到库外的 ../backups/' + this.plugin.manifest.id + '/。'
     });
+    new Setting(this.containerEl).setName('帮助改进这个插件').setHeading();
+    this.containerEl.createEl('p', {
+      text: '当前版本 ' + this.plugin.manifest.version + '。反馈会在 GitHub 公开。请用虚构示例，勿粘贴私人笔记、备份或账号信息。'
+    });
+    const links = this.containerEl.createEl('p');
+    for (const [text, href] of feedbackLinks) {
+      if (links.childElementCount) links.createSpan({ text: ' · ' });
+      links.createEl('a', { text, href, attr: { target: '_blank', rel: 'noopener noreferrer' } });
+    }
   }
 
   constructor(app, plugin) {
@@ -86,8 +110,8 @@ module.exports = class TranscriptConverter extends Plugin {
       const status = await this.convertFile(file, target, entry);
       if (status === 'converted') {
         new Notice('YouTube 逐字稿已转为' + labels[target] + '，原文已备份。');
-      } else if (!entry) {
-        new Notice('没有需要转换的 YouTube 中文逐字稿。');
+      } else if (!entry && hints[status]) {
+        new Notice(hints[status]);
       }
       // A clipper may write the metadata first and the transcript later.
       if (entry && status !== 'empty' && this.pending?.get(file) === entry) this.forget(file);
@@ -101,12 +125,12 @@ module.exports = class TranscriptConverter extends Plugin {
   }
 
   async convertFile(file, target, entry) {
-    if (!(file instanceof TFile) || file.extension !== 'md') return 'unchanged';
+    if (!(file instanceof TFile) || file.extension !== 'md') return 'no-file';
     const vault = this.app.vault;
     const original = await vault.read(file);
     if (!original.trim() || (entry && !/^##[ \t]+Transcript[ \t]*\r?\n\s*\S/im.test(original))) return 'empty';
-    const next = convertNote(original, target);
-    if (original === next) return 'unchanged';
+    const { text: next, status } = inspectNote(original, target);
+    if (status !== 'changed') return status;
     const active = () => this.pending && (!entry || this.pending.get(file) === entry);
     if (!active()) return 'cancelled';
     const folder = path.resolve(vault.adapter.getBasePath(), '..', 'backups', this.manifest.id);

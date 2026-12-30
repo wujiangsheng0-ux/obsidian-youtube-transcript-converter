@@ -1,7 +1,7 @@
 {
   "id": "youtube-transcript-simplifier",
   "name": "YouTube Transcript Converter",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "minAppVersion": "1.7.2",
   "description": "Convert YouTube transcripts between Simplified and Traditional Chinese offline. Process new clips automatically or convert one note at a time, with a backup before each change.",
   "author": "wujiangsheng0-ux",

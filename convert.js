@@ -31,12 +31,13 @@ const tokens = /(`+)[^`]*?\1|\[\[.*?\]\]|!?\[(?:[^\]\\]|\\.)*\](?:\((?:[^()\r\n]
 const han = /^\p{Script=Han}/u;
 const foreign = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
-function convertNote(raw, target) {
-  if (target !== 'cn' && target !== 't') return raw;
+function inspectNote(raw, target) {
+  const skip = status => ({ text: raw, status });
+  if (target !== 'cn' && target !== 't') return skip('unchanged');
   const front = raw.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*\r?\n/m);
-  if (!front || front.index !== 0 || !isYouTubeClip(front[1])) return raw;
+  if (!front || front.index !== 0 || !isYouTubeClip(front[1])) return skip('no-source');
   const lines = raw.slice(front[0].length).split(/(?<=\n)/);
-  let inside = false, fence = '', otherLetters = 0, chinese = 0;
+  let inside = false, hasContent = false, fence = '', otherLetters = 0, chinese = 0;
   const candidates = [];
   for (const [i, line] of lines.entries()) {
     const marker = line.match(/^ {0,3}(`{3,}|~{3,})/);
@@ -51,18 +52,26 @@ function convertNote(raw, target) {
       continue;
     }
     if (!inside || !line.trim() || /^ {0,3}(?:#{3,6}\s|\[.+?\]:\s)/.test(line)) continue;
+    hasContent = true;
     // Do not treat Japanese or Korean subtitles as traditional Chinese.
     const plain = line.replace(tokens, part => han.test(part) ? part : '');
     otherLetters += (plain.match(/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu) || []).length;
     chinese += (plain.match(/\p{Script=Han}/gu) || []).length;
     if (!foreign.test(plain)) candidates.push(i);
   }
-  if (!chinese || otherLetters * 10 > chinese) return raw;
+  if (!inside) return skip('no-heading');
+  if (!hasContent) return skip('no-content');
+  if (!chinese || otherLetters * 10 > chinese) return skip('no-chinese');
   const convert = converterFor(target);
   for (const i of candidates) {
     lines[i] = lines[i].replace(tokens, part => han.test(part) ? convert(part) : part);
   }
-  return front[0] + lines.join('');
+  const text = front[0] + lines.join('');
+  return { text, status: text === raw ? 'unchanged' : 'changed' };
 }
 
-module.exports = { convertNote };
+function convertNote(raw, target) {
+  return inspectNote(raw, target).text;
+}
+
+module.exports = { convertNote, inspectNote };

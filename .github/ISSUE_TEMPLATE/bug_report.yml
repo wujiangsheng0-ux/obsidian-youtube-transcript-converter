@@ -1,0 +1,48 @@
+name: 报告问题 / Report a bug
+description: 转换没生效、结果有误，或安装和备份遇到问题。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后内容公开。** 请用虚构文字和链接，勿上传原始笔记、备份、真实路径、账号信息或完整日志。
+        This issue will be public. Use fictional examples and leave out personal information.
+  - type: textarea
+    id: steps
+    attributes:
+      label: 你当时在做什么？ / Steps
+      description: 从哪一步开始？如果与转换有关，请说明是手动还是自动、转简体还是繁体。
+      placeholder: 我在桌面版打开一篇已有剪藏，用命令面板选择了转简体。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么？ / Actual result
+      description: 请写下看到的提示或哪些文字没有按预期变化。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望看到什么？ / Expected result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 插件版本、Obsidian 版本和操作系统 / Versions and OS
+      description: 如果知道，请填写。插件版本可在插件设置页查看。
+      placeholder: 插件 x.y.z，Obsidian x.y.z，Windows 或 macOS 等
+  - type: textarea
+    id: sample
+    attributes:
+      label: 最小虚构示例（可选） / Fictional example (optional)
+      description: 只保留复现所需的格式和一两句虚构文字。链接可以使用下面的示例。
+      render: markdown
+      placeholder: |
+        ---
+        source: https://youtu.be/Example_123
+        ---
+        ## Transcript
+        我們來學習軟件開發。

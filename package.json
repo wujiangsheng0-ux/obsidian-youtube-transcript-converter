@@ -1,9 +1,9 @@
 {
   "name": "youtube-transcript-simplifier",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "scripts": {
-    "test": "node --test",
+    "test": "node --test convert.test.js plugin.test.js",
     "build": "node build.js"
   },
   "dependencies": {

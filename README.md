@@ -10,6 +10,16 @@
 
 [下载最新安装包](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/releases/latest) · [繁體中文使用說明](#繁體中文使用說明) · [English](#english)
 
+[报告问题](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=bug_report.yml) · [提出建议](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=feature_request.yml) · [查看已有反馈](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues)
+
+## 反馈与试用
+
+第一次试用时，可以把[下方示例](#匹配范围)复制到一篇空白测试笔记中，手动转为繁体。检查逐字稿里的“头发”是否变成“頭髮”，时间戳和 `## Notes` 下的文字应保留原样。
+
+如果有哪一步让你停下来，欢迎写下当时想做什么、看到了什么、希望怎样改进。也可以从插件设置页打开反馈表单。**GitHub 上提交的内容公开可见**，请用虚构示例，勿上传私人笔记、备份、账号信息或完整日志。插件不会自动提交反馈或收集使用数据。
+
+## 转换模式
+
 | 模式 | 新剪藏的逐字稿 |
 | --- | --- |
 | 仅手动转换（默认） | 保留原文，随时从命令面板选择方向 |
@@ -22,6 +32,8 @@
 2. 将 ZIP 中的 `youtube-transcript-simplifier` 文件夹解压到库的 `.obsidian/plugins/` 目录。确认 `main.js` 和 `manifest.json` 直接位于该文件夹下。为兼容旧版，插件 ID 沿用原名。
 3. 重新加载 Obsidian，在「设置 → 第三方插件」启用 **YouTube Transcript Converter**。插件设置里可选自动方向。
 4. 对已有笔记，打开命令面板，搜索 `YouTube Transcript Converter`，选择转简体或轉繁體。手动命令不改变自动方向。
+
+手动转换后文字没变时，请先看屏幕提示。检查视频来源、标题和正文后再试。自动模式会安静地跳过不匹配的笔记。
 
 ## 匹配范围
 
@@ -57,11 +69,15 @@ source: "https://www.youtube.com/watch?v=Example_123"
 
 ## 繁體中文使用說明
 
+[回報問題](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=bug_report.yml) · [提出建議](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=feature_request.yml)。提交內容會公開，請使用虛構範例，勿附上私人筆記或備份。
+
 剪藏的 YouTube 字幕需要簡繁轉換嗎？選擇「自動轉繁體」即可為新逐字稿執行簡體轉繁體。需要繁體轉簡體時，也可以從命令面板單獨轉換一篇筆記。
 
 從 [Releases](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/releases/latest) 下載安裝包，將其中的 `youtube-transcript-simplifier` 資料夾放到筆記庫的 `.obsidian/plugins/`，重新載入並啟用外掛。開啟外掛設定，選擇「自動轉繁體」。既有筆記可從命令面板選擇「將目前 YouTube 逐字稿轉為繁體並備份」。原文會備份至筆記庫上一層的 `backups/youtube-transcript-simplifier/`。如需還原，請使用備份。
 
 ## English
+
+[Report a bug](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=bug_report.yml) · [Suggest an improvement](https://github.com/wujiangsheng0-ux/obsidian-youtube-transcript-converter/issues/new?template=feature_request.yml). Issues are public. Use fictional examples and leave out private notes and backups.
 
 Install [YouTube Transcript Converter](https://community.obsidian.md/plugins/youtube-transcript-simplifier) from Community plugins in Obsidian Desktop and enable it. For manual installation, extract the release ZIP into your vault’s `.obsidian/plugins/` directory and reload Obsidian. New installations default to manual mode. Use the command palette for existing notes or choose a direction in settings for new notes. A YouTube video URL in the `source` or `url` property and a `## Transcript` section are required.
 
@@ -77,7 +93,7 @@ npm test
 npm run build
 ```
 
-依赖版本固定在 `package-lock.json` 中。发行包内附 opencc-js 和词典的第三方许可声明。
+构建完成后，可设置环境变量 `TEST_BUNDLE=1` 再运行 `npm test`，用打包后的 `dist/main.js` 验证插件行为。依赖版本固定在 `package-lock.json` 中。发行包内附 opencc-js 和词典的第三方许可声明。
 
 ## License
 

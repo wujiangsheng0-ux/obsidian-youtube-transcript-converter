@@ -1,0 +1,26 @@
+name: 提出建议 / Suggest an improvement
+description: 说说你剪藏或阅读逐字稿时遇到的不便，或希望怎样改进。
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后内容公开。** 无需提供真实视频、私人笔记、备份或账号信息。
+        This issue will be public. Please keep personal information private.
+  - type: textarea
+    id: situation
+    attributes:
+      label: 你在什么情况下遇到了不便？ / What got in your way?
+      description: 可以只写最近的一次经历，说明当时想做什么、在哪一步停了下来。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样才算解决了问题？ / What would help?
+      description: 描述你希望得到的结果即可。暂时没想好也可以留空。
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 现在怎么处理？（可选） / Current workaround (optional)
+      description: 也可以告诉我哪些现有行为值得保留。
